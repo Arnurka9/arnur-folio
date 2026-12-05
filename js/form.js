@@ -1,6 +1,11 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE_LENGTH = 10;
 const FIELD_NAMES = ["name", "email", "message"];
+const MAX_LENGTHS = {
+  name: 100,
+  email: 160,
+  message: 2000,
+};
 
 const FALLBACK_STRINGS = {
   "errors.nameRequired": "Please enter your name.",
@@ -36,8 +41,12 @@ export class ContactFormValidator {
 
     this.fields = {};
     for (const fieldKey of FIELD_NAMES) {
+      const inputEl = query(`#contact-${fieldKey}`);
+      if (inputEl) {
+        inputEl.maxLength = MAX_LENGTHS[fieldKey];
+      }
       this.fields[fieldKey] = {
-        input: query(`#contact-${fieldKey}`),
+        input: inputEl,
         error: query(`#contact-${fieldKey}-error`),
       };
     }
@@ -93,13 +102,26 @@ export class ContactFormValidator {
   }
 
   /**
+   * Trims and enforces upper-bound character caps matching HTML maxlength.
+   * @param {string} value
+   * @param {"name"|"email"|"message"} fieldKey
+   * @returns {string}
+   */
+  clampField(value, fieldKey) {
+    if (typeof value !== "string") {
+      return "";
+    }
+    return value.trim().slice(0, MAX_LENGTHS[fieldKey]);
+  }
+
+  /**
    * @returns {{ name: string, email: string, message: string }}
    */
   readFieldValues() {
     return {
-      name: this.fields.name?.input?.value.trim() || "",
-      email: this.fields.email?.input?.value.trim() || "",
-      message: this.fields.message?.input?.value.trim() || "",
+      name: this.clampField(this.fields.name?.input?.value || "", "name"),
+      email: this.clampField(this.fields.email?.input?.value || "", "email"),
+      message: this.clampField(this.fields.message?.input?.value || "", "message"),
     };
   }
 
@@ -112,9 +134,9 @@ export class ContactFormValidator {
    */
   validateFields(name, email, message) {
     const errors = new Map();
-    const cleanName = typeof name === "string" ? name.trim() : "";
-    const cleanEmail = typeof email === "string" ? email.trim() : "";
-    const cleanMessage = typeof message === "string" ? message.trim() : "";
+    const cleanName = this.clampField(name, "name");
+    const cleanEmail = this.clampField(email, "email");
+    const cleanMessage = this.clampField(message, "message");
 
     if (!cleanName) {
       errors.set("name", "errors.nameRequired");
@@ -162,7 +184,11 @@ export class ContactFormValidator {
    * @param {{ name: string, email: string, message: string }} data
    */
   handleSafeSubmit(data) {
-    this.lastSubmittedData = { ...data };
+    this.lastSubmittedData = {
+      name: this.clampField(data?.name || "", "name"),
+      email: this.clampField(data?.email || "", "email"),
+      message: this.clampField(data?.message || "", "message"),
+    };
     this.copyStatusKey = "";
 
     if (this.copyStatusEl) {

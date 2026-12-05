@@ -191,6 +191,7 @@ export class AppController {
       document.getElementById("contact-form"),
       this.i18n
     );
+    this.revealObserver = null;
   }
 
   async init() {
@@ -216,6 +217,10 @@ export class AppController {
         this.nav.closeMenu();
       }
     });
+
+    window.addEventListener("hashchange", () => {
+      this.revealHashTarget();
+    });
   }
 
   initScrollAnimations() {
@@ -232,7 +237,7 @@ export class AppController {
     }
 
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const observer = new IntersectionObserver(
+    this.revealObserver = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
@@ -241,7 +246,7 @@ export class AppController {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "0px" }
     );
 
     for (const el of targets) {
@@ -250,7 +255,45 @@ export class AppController {
         continue;
       }
       el.classList.add("reveal-pending");
-      observer.observe(el);
+      this.revealObserver.observe(el);
+    }
+
+    this.revealHashTarget();
+  }
+
+  revealHashTarget() {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) {
+      return;
+    }
+
+    let targetId = "";
+    try {
+      targetId = decodeURIComponent(rawHash.slice(1));
+    } catch {
+      return;
+    }
+
+    const target = document.getElementById(targetId);
+    if (!target) {
+      return;
+    }
+
+    const toReveal = new Set();
+    if (target.classList.contains("reveal-pending")) {
+      toReveal.add(target);
+    }
+    const ancestor = target.closest(".reveal-pending");
+    if (ancestor) {
+      toReveal.add(ancestor);
+    }
+    for (const child of target.querySelectorAll(".reveal-pending")) {
+      toReveal.add(child);
+    }
+
+    for (const el of toReveal) {
+      el.classList.add("is-visible");
+      this.revealObserver?.unobserve(el);
     }
   }
 }

@@ -14,6 +14,7 @@
   /* Borders */
   --border-subtle: #2f332d;
   --border-strong: #495243;
+  --border-control: #6c7764;
 
   /* Text (WCAG 2.1 AA+ contrast verified against dark surfaces) */
   --text-primary: #eceae4;
@@ -300,8 +301,13 @@ body {
     display: none;
   }
 
+  .header-controls {
+    order: 3;
+  }
+
   .primary-nav,
   .primary-nav.is-open {
+    order: 2;
     display: block;
     position: static;
     background: transparent;
@@ -468,7 +474,7 @@ body {
 .btn-secondary {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border-color: var(--border-control);
 }
 
 .btn-secondary:hover {
@@ -793,7 +799,7 @@ body {
   min-height: 2.75rem;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background-color: var(--bg-input);
   color: var(--text-primary);
   font-size: 0.95rem;

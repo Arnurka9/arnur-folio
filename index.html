@@ -20,17 +20,6 @@
     <div class="container header-inner">
       <a class="brand" href="#home" data-i18n="nav.brand">Arnur Folio</a>
 
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.primaryAria">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#education" data-i18n="nav.education">Education</a></li>
-          <li><a class="nav-link" href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
-          <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a class="nav-link" href="#activities" data-i18n="nav.activities">Activities</a></li>
-          <li><a class="nav-link" href="#plans" data-i18n="nav.plans">Plans</a></li>
-          <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-
       <div class="header-controls">
         <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria="nav.langSwitcherAria">
           <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
@@ -54,6 +43,17 @@
           </svg>
         </button>
       </div>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.primaryAria">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a class="nav-link" href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav-link" href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a class="nav-link" href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
 
     <p id="i18n-status" class="i18n-status container" role="status" aria-live="polite" hidden></p>
@@ -406,12 +406,13 @@
                 id="contact-name"
                 name="name"
                 autocomplete="name"
+                maxlength="100"
                 placeholder="Your name"
                 data-i18n-placeholder="contact.form.namePlaceholder"
                 aria-describedby="contact-name-error"
                 required
               >
-              <p id="contact-name-error" class="field-error" role="alert" aria-live="polite"></p>
+              <p id="contact-name-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="form-field">
@@ -422,12 +423,13 @@
                 id="contact-email"
                 name="email"
                 autocomplete="email"
+                maxlength="160"
                 placeholder="you@example.com"
                 data-i18n-placeholder="contact.form.emailPlaceholder"
                 aria-describedby="contact-email-error"
                 required
               >
-              <p id="contact-email-error" class="field-error" role="alert" aria-live="polite"></p>
+              <p id="contact-email-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="form-field">
@@ -437,12 +439,13 @@
                 id="contact-message"
                 name="message"
                 rows="4"
+                maxlength="2000"
                 placeholder="Write a brief message (minimum 10 characters)..."
                 data-i18n-placeholder="contact.form.messagePlaceholder"
                 aria-describedby="contact-message-error"
                 required
               ></textarea>
-              <p id="contact-message-error" class="field-error" role="alert" aria-live="polite"></p>
+              <p id="contact-message-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="form-actions">

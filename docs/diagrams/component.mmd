@@ -3,9 +3,11 @@ classDiagram
         -I18nManager i18n
         -NavigationManager nav
         -ContactFormValidator formValidator
+        -IntersectionObserver revealObserver
         +init() Promise~void~
         +bindGlobalEvents() void
         +initScrollAnimations() void
+        +revealHashTarget() void
     }
 
     class I18nManager {
@@ -89,6 +91,7 @@ classDiagram
         -HTMLElement copyBtn
         -HTMLElement copyStatusEl
         +bindSubmit() void
+        +clampField(value: string, fieldKey: string) string
         +readFieldValues() Object
         +validateFields(name: string, email: string, message: string) ValidationResult
         +renderErrors(errors: Map~string, string~) void
