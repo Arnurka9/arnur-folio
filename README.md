@@ -15,26 +15,36 @@ A responsive, accessible, trilingual (**Kazakh / Russian / English**) personal p
 - **Trilingual Experience (KK / RU / EN):** Instant language switching on every section with `<html lang>`, `<title>`, `<meta name="description">`, localized `alt` text, and localized form validation messages.
 - **Responsive & Accessible Design:** Mobile-first layout (`360px` to desktop), semantic HTML5 landmarks, keyboard navigation, ARIA attributes, and `prefers-reduced-motion` support.
 - **Clean Architecture:** Zero-build static architecture (HTML5 + CSS3 + vanilla ES6 JS + UTF-8 JSON language bundles) tailored for reliable deployment on InfinityFree (`htdocs/`).
-- **Privacy by Design:** Only curated public academic and project information is published; no Student ID, IIN, phone number, home address, grades, trackers, or cosmetic authentication forms.
+- **Privacy by Design:** Only curated public academic and project information is published; no private identifiers, phone numbers, home addresses, grades, trackers, or cosmetic authentication forms.
 
 ---
 
 ## Project Structure
 ```text
-├── index.html                     # Main trilingual personal website
-├── 404.html                       # Custom trilingual fallback error page
-├── css/                           # Modular styles & responsive design tokens
-├── js/                            # i18n engine, navigation, form validation
-├── data/                          # Separated content bundles (en.json, ru.json, kk.json)
-├── assets/images/avatar.jpg       # Stylized retro low-poly 3D avatar
+/
+├── index.html                   # Main trilingual personal website
+├── 404.html                     # Custom trilingual fallback error page
+├── css/
+│   ├── reset.css                # Minimal base reset
+│   └── styles.css               # Design tokens, responsive layout, animations
+├── js/
+│   ├── app.js                   # App bootstrap, navigation, subtle scroll reveal
+│   ├── i18n.js                  # Language loader, switcher, DOM updater, localStorage
+│   └── form.js                  # Contact form client-side validation & feedback
+├── data/
+│   ├── en.json                  # English content & UI strings
+│   ├── ru.json                  # Russian content & UI strings
+│   └── kk.json                  # Kazakh content & UI strings (UTF-8)
+├── assets/
+│   └── images/
+│       └── avatar.jpg           # Stylized retro low-poly 3D avatar
 ├── docs/
-│   ├── 01_Report_Template.md      # Full TSIS #01 engineering report source
-│   ├── 03_AI_Evidence_Template.md # Documented AI workflow & agentic code review
-│   ├── IDE_PROMPTS.md             # Structured prompts used during development
-│   └── diagrams/                  # Editable Mermaid UML diagrams (.mmd)
-├── AGENTS.md                      # Context-engineering instructions for AI agents
-├── LICENSE_THIRD_PARTY.md         # Licenses & attributions for reused components
-└── 04_Demo.txt                    # Launch link, final commit hash, limitations
+│   └── diagrams/
+│       ├── sequence.mmd         # Editable Mermaid Sequence diagram
+│       └── component.mmd        # Editable Mermaid Class/Component diagram
+├── AGENTS.md                    # Context-engineering instructions for AI agents
+├── README.md                    # Project overview, local preview & deployment guide
+└── LICENSE_THIRD_PARTY.md       # Licenses & attributions for reused components
 ```
 
 ---
@@ -52,21 +62,20 @@ Open `http://localhost:8000` in your browser.
 ---
 
 ## Deployment (InfinityFree)
-1. Verify all files locally and run automated + manual test checks (see `docs/01_Report_Template.md`, Section 6).
+1. Verify all files locally and run automated + manual checks across desktop and mobile viewports.
 2. Log in to InfinityFree -> **Manage** -> **File Manager** -> open `htdocs/`.
-3. Upload `index.html`, `404.html`, `css/`, `js/`, `data/`, and `assets/` directly into `htdocs/` (do **not** upload `.git/`, `docs/`, or private drafts to public hosting).
+3. Upload `index.html`, `404.html`, `css/`, `js/`, `data/`, and `assets/` directly into `htdocs/` (do **not** upload `.git/`, `docs/`, or repository documentation files to public hosting).
 4. Verify `https://arnur-folio.42web.io` over **HTTPS**, checking Kazakh/Cyrillic characters, mobile responsiveness, links, and form validation.
 
 ---
 
-## Engineering Artifacts & Traceability
-- **Requirements, Design, Tests & Reflection:** `docs/01_Report_Template.md` (exported as `01_Report.pdf`)
-- **Editable UML Diagrams (Mermaid):** `docs/diagrams/sequence.mmd`, `docs/diagrams/component.mmd`
-- **AI Workflow & Agentic Review Evidence:** `docs/03_AI_Evidence_Template.md` (exported as `03_AI_Evidence.pdf`)
+## Architecture & Repository Artifacts
+- **AI Instructions & Conventions:** [AGENTS.md](AGENTS.md)
+- **Editable UML Diagrams (Mermaid):** [docs/diagrams/sequence.mmd](docs/diagrams/sequence.mmd), [docs/diagrams/component.mmd](docs/diagrams/component.mmd)
 - **Third-Party Licenses:** [LICENSE_THIRD_PARTY.md](LICENSE_THIRD_PARTY.md)
 
 ---
 
 ## License
-- Original website code and personal content: © 2026 Seitbek Arnur (MIT License for source code; personal content and avatar rights reserved by author).
-- Third-party fonts, icons, or CSS utilities: documented in [LICENSE_THIRD_PARTY.md](LICENSE_THIRD_PARTY.md).
+- Original website source code: MIT License — © 2026 Seitbek Arnur (personal content and avatar rights reserved by author).
+- Third-party fonts, icons, or utilities: documented in [LICENSE_THIRD_PARTY.md](LICENSE_THIRD_PARTY.md).
