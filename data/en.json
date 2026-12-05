@@ -1,0 +1,183 @@
+{
+  "langCode": "en",
+  "pageTitle": "Seitbek Arnur — Software Engineering Portfolio",
+  "metaDescription": "Trilingual personal engineering portfolio of Seitbek Arnur, 3rd-year Information Systems student at KBTU: completed subjects, GitHub projects, technical skills, and career plans.",
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "brand": "Arnur Folio",
+    "primaryAria": "Primary navigation",
+    "education": "Education",
+    "subjects": "Subjects",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact",
+    "langSwitcherAria": "Language switcher",
+    "menuToggleOpen": "Open navigation menu",
+    "menuToggleClose": "Close navigation menu"
+  },
+  "hero": {
+    "avatarAlt": "Stylized low-poly 3D portrait avatar of Seitbek Arnur wearing an olive overshirt and black turtleneck",
+    "eyebrow": "KBTU · Information Systems · 3rd Year (5th Semester)",
+    "name": "Seitbek Arnur",
+    "subtitle": "Software Engineering & Information Systems Student",
+    "bio": "I am a 3rd-year Information Systems student at Kazakh-British Technical University (KBTU) focused on software logic, system architecture, and data analysis. I build backend services, clean web interfaces, and structured AI-assisted applications while preparing for an engineering internship.",
+    "ctaProjects": "View Projects",
+    "ctaGithub": "GitHub Profile"
+  },
+  "education": {
+    "heading": "Education",
+    "intro": "Academic background spanning university software engineering at KBTU and secondary education in Turkestan Region.",
+    "kbtu": {
+      "period": "3rd Year · 5th Semester (Ongoing)",
+      "institution": "Kazakh-British Technical University (KBTU)",
+      "program": "Bachelor of Information Systems",
+      "summary": "Studying software engineering principles, algorithms, object-oriented programming, databases, web development, enterprise IT architecture, and applied mathematics."
+    },
+    "school": {
+      "period": "Secondary General Education",
+      "institution": "O. Zhanibekov School No. 2",
+      "location": "Abai village, Keles District, Turkestan Region",
+      "summary": "Completed secondary schooling with strong emphasis on mathematics, analytical reasoning, and foundational fluency across Kazakh, Russian, and English."
+    }
+  },
+  "subjects": {
+    "heading": "Completed KBTU Subjects",
+    "intro": "Verified coursework completed at KBTU grouped by academic track. Academic grades and GPA are intentionally omitted for privacy.",
+    "groups": {
+      "cs": {
+        "title": "Core CS & Information Systems",
+        "summary": "Foundational programming, data structures, object-oriented design, web technologies, and enterprise systems architecture.",
+        "items": {
+          "csci2105": "Algorithms & Data Structures",
+          "csci2106": "Object-Oriented Programming & Design",
+          "inft4148": "Enterprise IT Architecture"
+        },
+        "allCodesLabel": "All completed CS / IT course codes:"
+      },
+      "math": {
+        "title": "Mathematics & Statistics",
+        "summary": "Quantitative foundations supporting algorithm analysis, modeling, and data-driven engineering.",
+        "items": {
+          "mat1245": "Calculus I",
+          "mat1246": "Calculus II",
+          "math1203": "Linear Algebra",
+          "stat2201": "Statistics"
+        }
+      },
+      "general": {
+        "title": "General Education & Languages",
+        "summary": "Communication across Kazakh and English alongside humanities, history, and physical education requirements.",
+        "items": {
+          "hum1141": "Socio-Political Knowledge",
+          "historyTag": "Required",
+          "history": "History of Kazakhstan",
+          "kazakh": "Kazakh Language",
+          "english": "English Language",
+          "phe108": "Physical Education"
+        }
+      }
+    }
+  },
+  "projects": {
+    "heading": "Projects & Technical Skills",
+    "intro": "Real software projects with honest role attribution and the technical stack I use across coursework and personal builds.",
+    "items": {
+      "kinotap": {
+        "role": "Backend Developer",
+        "description": "Contributed backend engineering work covering application logic, structured data handling, and server-side workflow support for the KinoTap project.",
+        "linkText": "View on GitHub"
+      },
+      "smartCampus": {
+        "role": "End-to-End Vibe-Coded Project",
+        "description": "Designed and built end-to-end through structured AI-assisted vibe-coding to model and display campus room availability clearly.",
+        "linkText": "View on GitHub"
+      },
+      "arnurFolio": {
+        "role": "Trilingual Portfolio (TSIS #01)",
+        "description": "Zero-build static personal website supporting Kazakh, Russian, and English via semantic HTML5, modular CSS3, and vanilla ES6 JavaScript.",
+        "linkText": "Source Repository"
+      }
+    },
+    "skillsHeading": "Technical Skills",
+    "skills": {
+      "architecture": "Software Architecture",
+      "vibeCoding": "Vibe-Coding"
+    }
+  },
+  "activities": {
+    "heading": "Hobbies & Self-Learning",
+    "items": {
+      "learning": {
+        "title": "Self-Directed Study",
+        "description": "Exploring system architecture, software logic, and practical programming patterns beyond required class assignments."
+      },
+      "building": {
+        "title": "Personal Software Projects",
+        "description": "Coming up with practical project ideas and turning them into working prototypes through iterative implementation."
+      },
+      "nature": {
+        "title": "Walking & Nature",
+        "description": "Spending quiet time walking outdoors and enjoying nature to stay balanced and think through technical problems clearly."
+      }
+    },
+    "note": "Honesty note: I do not claim fabricated competition medals or formal extracurricular awards — this section reflects genuine daily habits and independent building."
+  },
+  "plans": {
+    "heading": "Future Study & Career Plans",
+    "items": {
+      "internship": {
+        "title": "Post-5th-Semester Engineering Internship",
+        "description": "Applying for a software engineering internship after finishing the 5th semester at KBTU to gain real team workflow and production codebase experience."
+      },
+      "gamedev": {
+        "title": "Game Development (GameDev)",
+        "description": "Learning interactive real-time systems, game loop architecture, and clean state management fundamentals."
+      },
+      "ml": {
+        "title": "Machine Learning (ML)",
+        "description": "Strengthening linear algebra, statistics, and Python skills to build practical models and data analysis pipelines."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "Reach out safely via GitHub or prepare a validated message below. Personal phone numbers, home addresses, and scrapeable emails are intentionally omitted.",
+    "asideTitle": "Public Channels",
+    "asideText": "Because this portfolio is hosted statically with zero backend mail server or database, submitting the form validates your message locally and prepares a clean copyable draft.",
+    "githubLabel": "GitHub Profile",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Write a brief message (minimum 10 characters)...",
+      "submitBtn": "Prepare Message",
+      "resultTitle": "Message validated and ready to copy",
+      "copyBtn": "Copy Message",
+      "previewHeader": "Message for Seitbek Arnur (via arnur-folio)",
+      "previewNameLabel": "From",
+      "previewEmailLabel": "Reply Email",
+      "previewMessageLabel": "Message",
+      "copiedSuccess": "Copied to clipboard.",
+      "copiedFallback": "Clipboard access was blocked; please copy the formatted text manually."
+    }
+  },
+  "privacy": {
+    "heading": "Privacy Statement",
+    "statement": "This public portfolio shares only curated academic and project information. No Student ID numbers, IIN, phone numbers, street addresses, grades, personal documents, analytics trackers, or authentication forms are included. Only your selected display language key (site_lang) is stored locally in your browser when storage is available, and contact inputs never leave your browser automatically.",
+    "copyright": "© 2026 Seitbek Arnur · Static Trilingual Portfolio (KK / RU / EN)",
+    "backToTop": "Back to top",
+    "privacyLink": "Privacy",
+    "sourceLink": "Source on GitHub"
+  },
+  "errors": {
+    "i18nFetchFailed": "Could not load the selected language bundle. Displaying default English text.",
+    "nameRequired": "Please enter your name.",
+    "emailRequired": "Please enter your email address.",
+    "emailInvalid": "Please enter a valid email address (for example, name@example.com).",
+    "messageRequired": "Please enter a message.",
+    "messageTooShort": "Please write at least 10 characters so your message has enough context."
+  }
+}
