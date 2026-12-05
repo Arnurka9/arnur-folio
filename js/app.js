@@ -2,6 +2,9 @@ import { I18nManager } from "./i18n.js";
 import { ContactFormValidator } from "./form.js";
 
 const DESKTOP_BREAKPOINT = 900;
+const SCROLL_ACTIVE_OFFSET = 140;
+const SCROLL_BOTTOM_THRESHOLD = 24;
+const REVEAL_VIEWPORT_RATIO = 0.92;
 
 /**
  * Manages mobile navigation drawer state, Escape dismissal,
@@ -16,6 +19,9 @@ export class NavigationManager {
   constructor(menuToggleBtn, navList, i18n) {
     this.menuToggleBtn = menuToggleBtn;
     this.navList = navList;
+    this.headerEl = this.navList
+      ? this.navList.closest(".site-header")
+      : document.querySelector(".site-header");
     this.i18n = i18n;
     this.isOpen = false;
     this.navLinks = this.navList
@@ -48,11 +54,10 @@ export class NavigationManager {
     }
 
     document.addEventListener("click", (event) => {
-      if (!this.isOpen) {
+      if (!this.isOpen || !this.headerEl) {
         return;
       }
-      const headerEl = document.querySelector(".site-header");
-      if (headerEl && event.target instanceof Node && !headerEl.contains(event.target)) {
+      if (event.target instanceof Node && !this.headerEl.contains(event.target)) {
         this.closeMenu();
       }
     });
@@ -116,7 +121,7 @@ export class NavigationManager {
     }
 
     const updateActiveFromScroll = () => {
-      const scrollMarker = window.scrollY + 140;
+      const scrollMarker = window.scrollY + SCROLL_ACTIVE_OFFSET;
       let activeId = "";
 
       for (const entry of this.trackedSections) {
@@ -126,7 +131,7 @@ export class NavigationManager {
         }
       }
 
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - SCROLL_BOTTOM_THRESHOLD) {
         activeId = this.trackedSections[this.trackedSections.length - 1].id;
       }
 
@@ -241,7 +246,7 @@ export class AppController {
 
     for (const el of targets) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < viewportHeight * 0.92) {
+      if (rect.top < viewportHeight * REVEAL_VIEWPORT_RATIO) {
         continue;
       }
       el.classList.add("reveal-pending");

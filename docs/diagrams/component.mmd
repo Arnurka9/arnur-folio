@@ -3,7 +3,7 @@ classDiagram
         -I18nManager i18n
         -NavigationManager nav
         -ContactFormValidator formValidator
-        +init() void
+        +init() Promise~void~
         +bindGlobalEvents() void
         +initScrollAnimations() void
     }
@@ -13,18 +13,36 @@ classDiagram
         -string[] supportedLangs
         -Map~string, TranslationBundle~ cache
         -StorageService storage
+        -TranslationBundle activeBundle
+        -number requestSeq
+        -Set~Function~ listeners
+        -HTMLElement[] langButtons
+        -HTMLElement statusEl
+        -HTMLMetaElement metaDescEl
+        -Element[] anchorCandidates
+        -Map~string, Element[]~ boundElements
+        +normalizeLang(rawLang: string) string
         +init() Promise~void~
-        +setLanguage(lang: string) Promise~void~
+        +onChange(callback: Function) void
+        +setLanguage(lang: string, options: Object) Promise~void~
         +loadBundle(lang: string) Promise~TranslationBundle~
+        +findScrollAnchor() Object
         +applyTranslations(bundle: TranslationBundle) void
         +t(key: string) string
+        +resolveKey(bundle: Object, key: string) string
+        +syncLanguageButtons(activeLang: string) void
+        +handleFetchFailure(failedLang: string) Promise~void~
+        +showStatusNotice(message: string) void
+        +clearStatusNotice() void
+        +notifyListeners(lang: string, bundle: Object) void
     }
 
     class StorageService {
         -string storageKey
+        -Boolean availabilityCache
+        +isAvailable() boolean
         +getSavedLang() string
         +saveLang(lang: string) void
-        +isAvailable() boolean
     }
 
     class TranslationBundle {
@@ -46,9 +64,15 @@ classDiagram
     class NavigationManager {
         -HTMLElement menuToggleBtn
         -HTMLElement navList
+        -HTMLElement headerEl
+        -I18nManager i18n
         -boolean isOpen
+        -HTMLElement[] navLinks
+        -Object[] trackedSections
+        +init() void
         +toggleMobileMenu() void
-        +closeMenu() void
+        +closeMenu(options: Object) void
+        +syncToggleAriaLabel(key: string, fallbackText: string) void
         +highlightActiveSection() void
         +handleKeyboardEscape(event: KeyboardEvent) void
     }
@@ -56,10 +80,25 @@ classDiagram
     class ContactFormValidator {
         -HTMLFormElement formEl
         -I18nManager i18n
+        -Map~string, string~ activeErrors
+        -Object lastSubmittedData
+        -string copyStatusKey
+        -Object fields
+        -HTMLElement resultEl
+        -HTMLElement previewEl
+        -HTMLElement copyBtn
+        -HTMLElement copyStatusEl
         +bindSubmit() void
+        +readFieldValues() Object
         +validateFields(name: string, email: string, message: string) ValidationResult
         +renderErrors(errors: Map~string, string~) void
         +handleSafeSubmit(data: Object) void
+        +refreshLocalization() void
+        +applyFieldErrorState(fieldKey: string, errorKey: string) void
+        +renderFormattedPreview() void
+        +copyPreparedMessage() Promise~void~
+        +focusFirstInvalidField(errors: Map~string, string~) void
+        +translate(key: string) string
     }
 
     AppController --> I18nManager : coordinates
@@ -67,4 +106,5 @@ classDiagram
     AppController --> ContactFormValidator : initializes
     I18nManager --> StorageService : persists preference
     I18nManager --> TranslationBundle : fetches & caches
+    NavigationManager --> I18nManager : localizes aria labels
     ContactFormValidator --> I18nManager : reads localized messages

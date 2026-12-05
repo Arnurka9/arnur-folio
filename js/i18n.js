@@ -5,48 +5,56 @@
 export class StorageService {
   constructor(storageKey = "site_lang") {
     this.storageKey = storageKey;
+    this.availabilityCache = null;
   }
 
   /**
+   * Checks localStorage availability once per instance (writing a single probe
+   * only when not yet determined) instead of probing on every read/write.
    * @returns {boolean}
    */
   isAvailable() {
+    if (this.availabilityCache !== null) {
+      return this.availabilityCache;
+    }
+
     try {
       if (typeof window === "undefined" || !window.localStorage) {
+        this.availabilityCache = false;
         return false;
       }
       const probeKey = `${this.storageKey}__probe`;
       window.localStorage.setItem(probeKey, "1");
       window.localStorage.removeItem(probeKey);
+      this.availabilityCache = true;
       return true;
     } catch {
+      this.availabilityCache = false;
       return false;
     }
   }
 
   /**
+   * Reads saved language preference without mutating storage.
    * @returns {string|null}
    */
   getSavedLang() {
     try {
-      if (!this.isAvailable()) {
-        return null;
-      }
-      return window.localStorage.getItem(this.storageKey);
+      return window.localStorage ? window.localStorage.getItem(this.storageKey) : null;
     } catch {
       return null;
     }
   }
 
   /**
+   * Saves selected language preference directly inside try/catch.
    * @param {string} lang
    */
   saveLang(lang) {
     try {
-      if (!this.isAvailable()) {
-        return;
+      if (window.localStorage) {
+        window.localStorage.setItem(this.storageKey, lang);
       }
-      window.localStorage.setItem(this.storageKey, lang);
     } catch {
       // Ignore quota or storage security restrictions gracefully.
     }
@@ -55,6 +63,21 @@ export class StorageService {
 
 const DEFAULT_FALLBACK_NOTICE =
   "Could not load the selected language bundle. Displaying default English text.";
+const SCROLL_ANCHOR_HEADER_OFFSET = 72;
+
+const LANG_PREFIX_MAP = [
+  ["kk", "kk"],
+  ["kz", "kk"],
+  ["ru", "ru"],
+  ["en", "en"],
+];
+
+const DOM_BINDINGS = [
+  { attr: "data-i18n", apply: (el, value) => { el.textContent = value; } },
+  { attr: "data-i18n-alt", apply: (el, value) => { el.setAttribute("alt", value); } },
+  { attr: "data-i18n-aria", apply: (el, value) => { el.setAttribute("aria-label", value); } },
+  { attr: "data-i18n-placeholder", apply: (el, value) => { el.setAttribute("placeholder", value); } },
+];
 
 /**
  * Manages client-side trilingual state (kk / ru / en), bundle caching,
@@ -71,6 +94,9 @@ export class I18nManager {
     this.listeners = new Set();
     this.langButtons = [];
     this.statusEl = null;
+    this.metaDescEl = null;
+    this.anchorCandidates = [];
+    this.boundElements = new Map();
   }
 
   /**
@@ -83,25 +109,27 @@ export class I18nManager {
       return "en";
     }
     const code = rawLang.trim().toLowerCase();
-    if (code === "kk" || code === "kz" || code.startsWith("kk-")) {
-      return "kk";
-    }
-    if (code === "ru" || code.startsWith("ru-")) {
-      return "ru";
-    }
-    if (code === "en" || code.startsWith("en-")) {
-      return "en";
+    for (const [prefix, target] of LANG_PREFIX_MAP) {
+      if (code === prefix || code.startsWith(`${prefix}-`)) {
+        return target;
+      }
     }
     return "en";
   }
 
   /**
-   * Initializes language controls and loads persisted or default language.
+   * Caches DOM references, binds language switcher buttons, and loads initial language.
    * @returns {Promise<void>}
    */
   async init() {
     this.langButtons = Array.from(document.querySelectorAll(".lang-btn[data-lang]"));
     this.statusEl = document.getElementById("i18n-status");
+    this.metaDescEl = document.querySelector('meta[name="description"]');
+    this.anchorCandidates = Array.from(document.querySelectorAll("main section[id], footer"));
+
+    for (const { attr } of DOM_BINDINGS) {
+      this.boundElements.set(attr, Array.from(document.querySelectorAll(`[${attr}]`)));
+    }
 
     for (const btn of this.langButtons) {
       btn.addEventListener("click", () => {
@@ -128,7 +156,7 @@ export class I18nManager {
   }
 
   /**
-   * Switches active language in-place without resetting visitor scroll position.
+   * Switches active language in-place while keeping the visible reading section aligned.
    * @param {string} lang
    * @param {{ persist?: boolean }} [options]
    * @returns {Promise<void>}
@@ -205,16 +233,19 @@ export class I18nManager {
     if (window.scrollY <= 0) {
       return null;
     }
-    const candidates = document.querySelectorAll("main section[id], footer");
-    const headerOffset = 72;
+    const candidates =
+      this.anchorCandidates.length > 0
+        ? this.anchorCandidates
+        : document.querySelectorAll("main section[id], footer");
+
     let best = null;
     let bestDistance = Infinity;
     for (const el of candidates) {
       const rect = el.getBoundingClientRect();
-      if (rect.bottom < headerOffset) {
+      if (rect.bottom < SCROLL_ANCHOR_HEADER_OFFSET) {
         continue;
       }
-      const distance = Math.abs(rect.top - headerOffset);
+      const distance = Math.abs(rect.top - SCROLL_ANCHOR_HEADER_OFFSET);
       if (distance < bestDistance) {
         bestDistance = distance;
         best = { el, top: rect.top };
@@ -236,41 +267,19 @@ export class I18nManager {
     }
 
     if (typeof bundle.metaDescription === "string" && bundle.metaDescription) {
-      const metaDesc = document.querySelector('meta[name="description"]');
+      const metaDesc = this.metaDescEl || document.querySelector('meta[name="description"]');
       if (metaDesc) {
         metaDesc.setAttribute("content", bundle.metaDescription);
       }
     }
 
-    for (const el of document.querySelectorAll("[data-i18n]")) {
-      const key = el.getAttribute("data-i18n");
-      const value = this.resolveKey(bundle, key);
-      if (typeof value === "string") {
-        el.textContent = value;
-      }
-    }
-
-    for (const el of document.querySelectorAll("[data-i18n-alt]")) {
-      const key = el.getAttribute("data-i18n-alt");
-      const value = this.resolveKey(bundle, key);
-      if (typeof value === "string") {
-        el.setAttribute("alt", value);
-      }
-    }
-
-    for (const el of document.querySelectorAll("[data-i18n-aria]")) {
-      const key = el.getAttribute("data-i18n-aria");
-      const value = this.resolveKey(bundle, key);
-      if (typeof value === "string") {
-        el.setAttribute("aria-label", value);
-      }
-    }
-
-    for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
-      const key = el.getAttribute("data-i18n-placeholder");
-      const value = this.resolveKey(bundle, key);
-      if (typeof value === "string") {
-        el.setAttribute("placeholder", value);
+    for (const { attr, apply } of DOM_BINDINGS) {
+      const elements = this.boundElements.get(attr) || document.querySelectorAll(`[${attr}]`);
+      for (const el of elements) {
+        const value = this.resolveKey(bundle, el.getAttribute(attr));
+        if (typeof value === "string") {
+          apply(el, value);
+        }
       }
     }
 
@@ -289,13 +298,8 @@ export class I18nManager {
       return activeVal;
     }
 
-    const fallbackBundle = this.cache.get("en");
-    const fallbackVal = this.resolveKey(fallbackBundle, key);
-    if (typeof fallbackVal === "string") {
-      return fallbackVal;
-    }
-
-    return "";
+    const fallbackVal = this.resolveKey(this.cache.get("en"), key);
+    return typeof fallbackVal === "string" ? fallbackVal : "";
   }
 
   /**
@@ -307,9 +311,8 @@ export class I18nManager {
     if (!bundle || !key) {
       return undefined;
     }
-    const parts = key.split(".");
     let cursor = bundle;
-    for (const part of parts) {
+    for (const part of key.split(".")) {
       if (cursor && typeof cursor === "object" && part in cursor) {
         cursor = cursor[part];
       } else {
@@ -334,21 +337,20 @@ export class I18nManager {
    * @param {string} failedLang
    */
   async handleFetchFailure(failedLang) {
+    this.currentLang = "en";
+
     if (failedLang !== "en") {
       try {
         const enBundle = await this.loadBundle("en");
-        this.currentLang = "en";
         this.activeBundle = enBundle;
         this.applyTranslations(enBundle);
-        const notice = this.t("errors.i18nFetchFailed") || DEFAULT_FALLBACK_NOTICE;
-        this.showStatusNotice(notice);
+        this.showStatusNotice(this.t("errors.i18nFetchFailed") || DEFAULT_FALLBACK_NOTICE);
         return;
       } catch {
         // Fall through to preserve static English DOM fallback.
       }
     }
 
-    this.currentLang = "en";
     document.documentElement.lang = "en";
     this.syncLanguageButtons("en");
     this.showStatusNotice(this.t("errors.i18nFetchFailed") || DEFAULT_FALLBACK_NOTICE);

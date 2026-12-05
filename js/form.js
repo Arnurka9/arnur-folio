@@ -1,5 +1,6 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE_LENGTH = 10;
+const FIELD_NAMES = ["name", "email", "message"];
 
 const FALLBACK_STRINGS = {
   "errors.nameRequired": "Please enter your name.",
@@ -31,27 +32,20 @@ export class ContactFormValidator {
     this.lastSubmittedData = null;
     this.copyStatusKey = "";
 
-    this.fields = this.formEl
-      ? {
-          name: {
-            input: this.formEl.querySelector("#contact-name"),
-            error: this.formEl.querySelector("#contact-name-error"),
-          },
-          email: {
-            input: this.formEl.querySelector("#contact-email"),
-            error: this.formEl.querySelector("#contact-email-error"),
-          },
-          message: {
-            input: this.formEl.querySelector("#contact-message"),
-            error: this.formEl.querySelector("#contact-message-error"),
-          },
-        }
-      : {};
+    const query = (selector) => (this.formEl ? this.formEl.querySelector(selector) : null);
 
-    this.resultEl = this.formEl ? this.formEl.querySelector("#contact-result") : null;
-    this.previewEl = this.formEl ? this.formEl.querySelector("#contact-preview") : null;
-    this.copyBtn = this.formEl ? this.formEl.querySelector("#copy-message-btn") : null;
-    this.copyStatusEl = this.formEl ? this.formEl.querySelector("#copy-status") : null;
+    this.fields = {};
+    for (const fieldKey of FIELD_NAMES) {
+      this.fields[fieldKey] = {
+        input: query(`#contact-${fieldKey}`),
+        error: query(`#contact-${fieldKey}-error`),
+      };
+    }
+
+    this.resultEl = query("#contact-result");
+    this.previewEl = query("#contact-preview");
+    this.copyBtn = query("#copy-message-btn");
+    this.copyStatusEl = query("#copy-status");
   }
 
   bindSubmit() {
@@ -268,7 +262,7 @@ export class ContactFormValidator {
    * @param {Map<string, string>} errors
    */
   focusFirstInvalidField(errors) {
-    for (const fieldKey of ["name", "email", "message"]) {
+    for (const fieldKey of FIELD_NAMES) {
       if (errors.has(fieldKey) && this.fields[fieldKey]?.input) {
         this.fields[fieldKey].input.focus();
         return;
