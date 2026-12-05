@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as Browser DOM (index.html)
+    participant I18n as I18nManager (js/i18n.js)
+    participant Store as localStorage
+    participant Host as InfinityFree HTTPS (data/*.json)
+    participant Form as ContactFormValidator (js/form.js)
+
+    Note over Visitor,Host: Flow 1: Initial Page Load & Language Restoration
+    Visitor->>UI: Opens https://arnur-folio.42web.io
+    UI->>I18n: init()
+    I18n->>Store: getItem("site_lang")
+    Store-->>I18n: savedLang or null (fallback: "en")
+    I18n->>Host: fetch("./data/{lang}.json")
+    alt JSON loaded successfully
+        Host-->>I18n: 200 OK (UTF-8 JSON bundle)
+        I18n->>UI: Update textContent, alt, title, meta, html[lang]
+    else Network or fetch error
+        Host-->>I18n: Error / Timeout
+        I18n->>UI: Render graceful fallback notice + default EN text
+    end
+
+    Note over Visitor,Host: Flow 2: Language Switching Without Losing Context
+    Visitor->>UI: Clicks "ҚАЗ" language button
+    UI->>I18n: setLanguage("kk")
+    I18n->>Host: fetch("./data/kk.json")
+    Host-->>I18n: 200 OK (Kazakh UTF-8 JSON)
+    I18n->>Store: setItem("site_lang", "kk")
+    I18n->>UI: Re-render localized strings (preserves scroll/section)
+
+    Note over Visitor,Form: Flow 3: Safe Contact Form Validation
+    Visitor->>UI: Submits contact form (name, email, message)
+    UI->>Form: validate(formData, currentLang)
+    alt Invalid or missing fields
+        Form-->>UI: Display localized inline error messages (textContent)
+    else Valid fields
+        Form-->>UI: Render localized confirmation + safe copy/GitHub handoff
+    end

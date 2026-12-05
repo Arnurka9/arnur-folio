@@ -1,0 +1,70 @@
+classDiagram
+    class AppController {
+        -I18nManager i18n
+        -NavigationManager nav
+        -ContactFormValidator formValidator
+        +init() void
+        +bindGlobalEvents() void
+        +initScrollAnimations() void
+    }
+
+    class I18nManager {
+        -string currentLang
+        -string[] supportedLangs
+        -Map~string, TranslationBundle~ cache
+        -StorageService storage
+        +init() Promise~void~
+        +setLanguage(lang: string) Promise~void~
+        +loadBundle(lang: string) Promise~TranslationBundle~
+        +applyTranslations(bundle: TranslationBundle) void
+        +t(key: string) string
+    }
+
+    class StorageService {
+        -string storageKey
+        +getSavedLang() string
+        +saveLang(lang: string) void
+        +isAvailable() boolean
+    }
+
+    class TranslationBundle {
+        +string langCode
+        +string pageTitle
+        +string metaDescription
+        +Object nav
+        +Object hero
+        +Object education
+        +Object subjects
+        +Object projects
+        +Object activities
+        +Object plans
+        +Object contact
+        +Object privacy
+        +Object errors
+    }
+
+    class NavigationManager {
+        -HTMLElement menuToggleBtn
+        -HTMLElement navList
+        -boolean isOpen
+        +toggleMobileMenu() void
+        +closeMenu() void
+        +highlightActiveSection() void
+        +handleKeyboardEscape(event: KeyboardEvent) void
+    }
+
+    class ContactFormValidator {
+        -HTMLFormElement formEl
+        -I18nManager i18n
+        +bindSubmit() void
+        +validateFields(name: string, email: string, message: string) ValidationResult
+        +renderErrors(errors: Map~string, string~) void
+        +handleSafeSubmit(data: Object) void
+    }
+
+    AppController --> I18nManager : coordinates
+    AppController --> NavigationManager : initializes
+    AppController --> ContactFormValidator : initializes
+    I18nManager --> StorageService : persists preference
+    I18nManager --> TranslationBundle : fetches & caches
+    ContactFormValidator --> I18nManager : reads localized messages
