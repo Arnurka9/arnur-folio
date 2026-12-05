@@ -94,6 +94,10 @@ body {
   top: 0.75rem;
 }
 
+#main-content:focus {
+  outline: none;
+}
+
 /* Layout Container */
 .container {
   width: 100%;

@@ -144,10 +144,19 @@ export class I18nManager {
         return;
       }
 
+      const anchor = persist ? this.findScrollAnchor() : null;
+
       this.currentLang = normalized;
       this.activeBundle = bundle;
       this.applyTranslations(bundle);
       this.clearStatusNotice();
+
+      if (anchor) {
+        const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+        if (Math.abs(delta) >= 1) {
+          window.scrollBy({ top: delta, behavior: "instant" });
+        }
+      }
 
       if (persist) {
         this.storage.saveLang(normalized);
@@ -185,6 +194,33 @@ export class I18nManager {
 
     this.cache.set(normalized, bundle);
     return bundle;
+  }
+
+  /**
+   * Captures the visible section closest to the top of the viewport so
+   * language changes keep the reader's current section aligned in place.
+   * @returns {{ el: Element, top: number }|null}
+   */
+  findScrollAnchor() {
+    if (window.scrollY <= 0) {
+      return null;
+    }
+    const candidates = document.querySelectorAll("main section[id], footer");
+    const headerOffset = 72;
+    let best = null;
+    let bestDistance = Infinity;
+    for (const el of candidates) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < headerOffset) {
+        continue;
+      }
+      const distance = Math.abs(rect.top - headerOffset);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = { el, top: rect.top };
+      }
+    }
+    return best;
   }
 
   /**
