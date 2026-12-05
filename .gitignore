@@ -1,0 +1,10 @@
+# Local submission reports & private working files (contains Student ID for email submission only — excluded from public GitHub per AC-07)
+submission/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
